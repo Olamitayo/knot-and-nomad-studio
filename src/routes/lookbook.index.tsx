@@ -48,7 +48,7 @@ function Lookbook() {
           </p>
           <div className="mt-8 flex items-center gap-5 text-[9px] font-bold uppercase tracking-[0.25em] text-[#62594e]">
             <span className="border-l border-[#9d9080] pl-4">SS Capsule</span>
-            <span>12 looks · 03 edits</span>
+            <span>3 edits · 12 photographs</span>
           </div>
         </div>
         <div className="pointer-events-none absolute bottom-0 right-[-1.25rem] z-0 flex h-[58%] w-[68%] items-end justify-center sm:h-[72%] sm:w-[56%] lg:right-[7%] lg:h-[94%] lg:w-[43%]">
@@ -62,7 +62,7 @@ function Lookbook() {
           />
         </div>
         <div className="absolute bottom-5 right-5 z-10 text-right text-[8px] font-bold uppercase tracking-[0.25em] text-[#62594e] sm:bottom-8 sm:right-8 lg:right-16">
-          <span className="block">Look 01 / 12</span>
+          <span className="block">Edit 01 / 03</span>
           <span className="mt-1 block font-normal tracking-[0.16em]">Everyday, considered</span>
         </div>
       </section>

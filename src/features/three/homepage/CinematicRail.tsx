@@ -116,9 +116,9 @@ export function CinematicRail({ onExplore }: { onExplore: (index: number) => voi
       ) : (
         <div className="cinema-footer">
           <span>
-            Choose a piece.
+            Explore a silhouette.
             <br />
-            <strong>Make it your own.</strong>
+            <strong>Find your inspiration.</strong>
           </span>
           <span>
             Click a garment to bring it closer <ArrowUpRight size={16} />
@@ -126,7 +126,8 @@ export function CinematicRail({ onExplore }: { onExplore: (index: number) => voi
         </div>
       )}
       <p className="cinema-note">
-        Visual garment studies · Explore the original lookbook for editorial inspiration.
+        Design inspiration, not ready-to-wear stock. Custom pieces are quoted individually after we
+        review your brief.
       </p>
     </div>
   );

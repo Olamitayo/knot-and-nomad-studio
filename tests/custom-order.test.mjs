@@ -163,3 +163,33 @@ test("multi-item database and notification payloads preserve all items and deriv
   );
   assert.ok(fields.some(([label, value]) => label === "Overall quantity" && value === 30));
 });
+
+test("project purpose is optional, validated and retained separately across all outputs", () => {
+  const brief = validBrief();
+  delete brief.projectType;
+  assert.equal(orderDatabasePayload(briefSchema.parse(brief)).project_type, null);
+  brief.projectType = "Team uniforms";
+  const parsed = briefSchema.parse(brief);
+  assert.equal(orderDatabasePayload(parsed).project_type, "Team uniforms");
+  assert.equal(orderDatabasePayload(parsed).clothing_type, "T-shirt, Jacket");
+  assert.ok(
+    orderNotificationFields(parsed).some(
+      ([key, value]) => key === "Project purpose" && value === "Team uniforms",
+    ),
+  );
+  assert.match(consultationSummary(parsed), /Project purpose: Team uniforms/);
+  brief.projectType = "Unrecognised";
+  assert.equal(briefSchema.safeParse(brief).success, false);
+});
+
+test("legacy project-as-garment payloads remain valid but cannot be newly selected", () => {
+  for (const type of ["Brand uniform", "Capsule drop"]) {
+    assert.equal(addGarment([], type).length, 0);
+    const brief = validBrief();
+    delete brief.projectType;
+    brief.items[0].clothingType = type;
+    const parsed = briefSchema.parse(brief);
+    assert.equal(parsed.items[0].clothingType, type);
+    assert.equal(parsed.projectType, "");
+  }
+});

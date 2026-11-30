@@ -9,8 +9,14 @@ export const clothingTypes = [
   "Native wear",
   "Set",
   "Cap or accessory",
-  "Brand uniform",
-  "Capsule drop",
+  "Other",
+] as const;
+// Accept older multi-item payloads without offering project categories as new garments.
+const acceptedClothingTypes = [...clothingTypes, "Brand uniform", "Capsule drop"] as const;
+export const projectTypes = [
+  "Individual pieces",
+  "Team uniforms",
+  "Capsule collection",
   "Other",
 ] as const;
 export const sizes = ["XS", "S", "M", "L", "XL", "XXL", "Custom"] as const;
@@ -42,7 +48,7 @@ export const budgets = [
 ];
 export const consultationMethods = ["WhatsApp call", "Phone call", "Video consultation"] as const;
 export const productionNotice =
-  "Consultation does not confirm production. Production begins only after quotation and deposit approval.";
+  "Submitting a brief or requesting consultation does not confirm production. Production begins only after quotation and deposit approval.";
 const text = (max = 2000) => z.string().trim().max(max);
 const date = z
   .string()
@@ -81,6 +87,7 @@ export type OrderItem = {
 };
 export type OrderBrief = {
   items: OrderItem[];
+  projectType?: string;
   budget: string;
   deadline: string;
   additionalNotes: string;
@@ -97,6 +104,7 @@ export type OrderBrief = {
 export function emptyBrief(): OrderBrief {
   return {
     items: [],
+    projectType: "",
     budget: "",
     deadline: "",
     additionalNotes: "",
@@ -203,7 +211,7 @@ export function stageError(brief: OrderBrief, stage: number) {
 const itemSchema = z
   .object({
     id: z.string().uuid(),
-    clothingType: z.enum(clothingTypes),
+    clothingType: z.enum(acceptedClothingTypes),
     primaryColor: z.enum(colors),
     preferredColor: text(120),
     sizes: z.array(z.enum(sizes)).min(1).max(7),
@@ -247,6 +255,7 @@ const itemSchema = z
 export const briefSchema = z
   .object({
     items: z.array(itemSchema).min(1).max(5),
+    projectType: z.union([z.enum(projectTypes), z.literal("")]).default(""),
     budget: text(60),
     deadline: date,
     additionalNotes: text(),
@@ -315,6 +324,7 @@ export function consultationSummary(brief: OrderBrief) {
         `• ${item.clothingType} — ${[item.primaryColor, item.preferredColor].filter(Boolean).join(" / ")} — ${item.sizes.map((size) => `${size}: ${item.quantitiesBySize[size] || 0}`).join(", ")} — quantity ${garmentTotal(item)}`,
     ),
     "",
+    `Project purpose: ${brief.projectType || "Not specified"}`,
     `Preferred deadline: ${brief.deadline || "Not specified"}`,
     `Budget range: ${brief.budget || "Not specified"}`,
     `Questions: ${brief.consultationQuestions || "Please help me refine my brief."}`,
@@ -347,6 +357,7 @@ export function orderNotificationFields(brief: OrderBrief): Array<[string, strin
     ["Name", brief.fullName],
     ["Email", brief.email],
     ["WhatsApp", brief.whatsapp],
+    ["Project purpose", brief.projectType || "Not specified"],
     ...brief.items.flatMap((item, index) =>
       garmentReviewFields(item).map(([label, value]): [string, string | number] => [
         `Garment ${index + 1} — ${item.clothingType}: ${label}`,
@@ -375,6 +386,7 @@ export function orderDatabasePayload(brief: z.infer<typeof briefSchema>) {
     email: brief.email,
     whatsapp: brief.whatsapp,
     items: brief.items,
+    project_type: brief.projectType || null,
     clothing_type: brief.items.map((item) => item.clothingType).join(", "),
     preferred_color: first.preferredColor || first.primaryColor,
     size: first.sizes.join(", "),

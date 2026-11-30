@@ -108,7 +108,7 @@ export function Footer() {
           <FooterColumn
             title="Explore"
             links={[
-              ["/shop", "Ready-to-wear"],
+              ["/shop", "Ready-to-wear · Coming soon"],
               ["/custom-studio", "Custom Studio"],
               ["/custom-order", "Start Custom Order"],
               ["/lookbook", "Lookbook"],

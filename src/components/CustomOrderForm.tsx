@@ -19,6 +19,7 @@ import {
   overallTotal,
   positions,
   productionNotice,
+  projectTypes,
   sizes,
   stageError,
   todayInLagos,
@@ -188,6 +189,9 @@ export function CustomOrderForm() {
           Build one brief for up to five garment types. We’ll confirm the specification, quote and
           timeline with you.
         </p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+          We normally reply within 24 hours. {productionNotice}
+        </p>
       </section>
       <section className="mx-auto max-w-5xl px-4 pb-24 sm:px-6 lg:px-10">
         <form
@@ -233,6 +237,18 @@ export function CustomOrderForm() {
             )}
             {step === 0 && (
               <div className="space-y-6">
+                <Input
+                  label="What is this project for?"
+                  id="projectType"
+                  options={projectTypes}
+                  value={brief.projectType || ""}
+                  onChange={(value) => change({ projectType: value })}
+                />
+                <p className="text-sm leading-6 text-muted-foreground">
+                  Choose the garments below, even for a uniform or collection. A set means matching
+                  pieces ordered together. For an accessory or Other, describe the item in your
+                  design concept in Step 2.
+                </p>
                 <fieldset>
                   <legend className="eyebrow">Select one to five clothing types</legend>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -553,6 +569,7 @@ export function CustomOrderForm() {
                     </article>
                   ))}
                   <p className="font-bold">Overall quantity: {overallTotal(brief.items)}</p>
+                  <p>Project purpose: {brief.projectType || "Not specified"}</p>
                   <p>Budget: {brief.budget || "Not specified"}</p>
                   <p>Deadline: {brief.deadline || "Not specified"}</p>
                   <p className="whitespace-pre-wrap break-words">

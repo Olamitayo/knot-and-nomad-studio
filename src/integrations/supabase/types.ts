@@ -90,6 +90,7 @@ export type Database = {
       custom_orders: {
         Row: {
           items: Json;
+          project_type: string | null;
           is_first_custom_order: boolean | null;
           consultation_requested: boolean;
           consultation_status: string | null;
@@ -118,6 +119,7 @@ export type Database = {
         };
         Insert: {
           items?: Json;
+          project_type?: string | null;
           is_first_custom_order?: boolean | null;
           consultation_requested?: boolean;
           consultation_status?: string | null;
@@ -146,6 +148,7 @@ export type Database = {
         };
         Update: {
           items?: Json;
+          project_type?: string | null;
           is_first_custom_order?: boolean | null;
           consultation_requested?: boolean;
           consultation_status?: string | null;

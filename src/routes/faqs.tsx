@@ -8,12 +8,12 @@ export const Route = createFileRoute("/faqs")({
       intro="Quick answers about ready-to-wear, custom production and delivery."
       sections={[
         {
-          title: "Can I customise a shop item?",
-          body: "Items marked Customisable can be used as a starting point. Submit a custom request so the studio can confirm method, price and timing.",
+          title: "Can I customise a lookbook design?",
+          body: "The lookbook and showroom offer design inspiration, not ready-to-wear stock. Share a reference in your custom brief so we can confirm fabric, fit, decoration, price and timing.",
         },
         {
           title: "How long does custom production take?",
-          body: "Most custom work takes 5–14 working days depending on complexity and quantity. We confirm timing before your deposit.",
+          body: "Most custom work takes 5–14 working days depending on complexity and quantity. We confirm timing before your deposit. Delivery time is additional.",
         },
         {
           title: "Do you deliver nationwide?",
