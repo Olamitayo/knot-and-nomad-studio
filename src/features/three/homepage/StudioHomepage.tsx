@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { StudioArtwork } from "./StudioArtwork";
 import { PhotoShowroom } from "./PhotoShowroom";
 import "./studio-home.css";
@@ -28,19 +28,18 @@ export function StudioHomepage({ children }: { children?: ReactNode }) {
               <em>Free to roam.</em>
             </h1>
             <p className="nomad-hero-description">
-              For the paths you take. The stories you carry.
-              <br />
-              Thoughtful apparel, made around you.
+              Custom apparel for individuals, teams and brands—from one-off pieces to small
+              collections.
             </p>
             <div className="nomad-actions">
               <Link to="/custom-order" className="nomad-button">
                 Start a custom brief <ArrowUpRight size={18} />
               </Link>
               <a href="#showroom" className="nomad-link">
-                Step into the showroom <ArrowDown size={16} />
+                Explore design inspiration <ArrowDown size={16} />
               </a>
             </div>
-            <p className="nomad-tagline">Crafted to Travel. Made to Last.</p>
+            <p className="nomad-tagline">We normally reply to custom briefs within 24 hours.</p>
           </div>
           <div className="nomad-knot-wrap">
             <span className="nomad-art-edition">
@@ -170,9 +169,13 @@ export function StudioHomepage({ children }: { children?: ReactNode }) {
           <em>something yours.</em>
         </h2>
         <Link to="/custom-order" className="nomad-button">
-          Bring your idea to life <ArrowUpRight size={18} />
+          Start a custom brief <ArrowUpRight size={18} />
         </Link>
-        <p>We’ll confirm the details, quote and timing before production.</p>
+        <p>We’ll confirm the specification, quote and timing after reviewing your brief.</p>
+        <p>
+          Submitting a brief or requesting consultation does not confirm production. Production
+          begins only after quotation and deposit approval.
+        </p>
       </section>
     </div>
   );

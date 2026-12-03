@@ -46,8 +46,8 @@ function About() {
             </p>
             <div className="mt-6 grid grid-cols-3 gap-4">
               {[
-                ["Custom", "5–14 days"],
-                ["Made", "Worldwide"],
+                ["Studio", "Lagos"],
+                ["Delivery", "Nigeria"],
                 ["Focus", "Identity"],
               ].map(([label, value]) => (
                 <div
@@ -61,6 +61,10 @@ function About() {
                 </div>
               ))}
             </div>
+            <p className="mt-5 text-sm leading-6 text-muted-foreground">
+              Custom production usually takes 5–14 working days, depending on complexity and
+              quantity. We confirm timing before your deposit; delivery time is additional.
+            </p>
           </div>
         </div>
       </section>

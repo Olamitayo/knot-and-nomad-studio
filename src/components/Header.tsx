@@ -8,7 +8,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 
 const nav = [
   { to: "/", label: "Home" },
-  { to: "/shop", label: "Ready-to-wear" },
+  { to: "/shop", label: "Ready-to-wear · Coming soon" },
   { to: "/custom-studio", label: "Custom Studio" },
   { to: "/lookbook", label: "Lookbook" },
   { to: "/about", label: "About" },

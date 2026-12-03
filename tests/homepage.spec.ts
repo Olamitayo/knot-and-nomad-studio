@@ -48,7 +48,7 @@ test("photos work with reduced motion and layouts do not overflow", async ({ pag
     );
     await page.keyboard.press("Escape");
   }
-  await page.getByRole("link", { name: "Start a custom brief", exact: true }).click();
+  await page.getByRole("link", { name: "Start a custom brief", exact: true }).first().click();
   await expect(page).toHaveURL(/\/custom-order$/);
 });
 

@@ -2,6 +2,9 @@ import { test, expect, type Page } from "@playwright/test";
 
 async function start(page: Page) {
   await page.goto("/tests/fixtures/index.html");
+  await page.getByLabel("What is this project for?").selectOption("Team uniforms");
+  await expect(page.getByRole("checkbox", { name: "Brand uniform", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("checkbox", { name: "Capsule drop", exact: true })).toHaveCount(0);
   await page.getByRole("checkbox", { name: "T-shirt", exact: true }).check();
   await page.getByRole("checkbox", { name: "Jacket", exact: true }).check();
   for (const [type, color, selectedSizes] of [
@@ -50,6 +53,7 @@ async function review(page: Page) {
   await design(page);
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Review & contact" })).toBeFocused();
+  await expect(page.getByText("Project purpose: Team uniforms")).toBeVisible();
   await expect(page.getByRole("alert")).toHaveCount(0);
   await expect(page.getByText("We couldn’t send your brief.")).toHaveCount(0);
   await page.getByLabel("Customer name").fill("Test Customer");
@@ -71,6 +75,18 @@ test("selection cap, keyboard control and removal preserve other data", async ({
   await page.keyboard.press("Space");
   await expect(other).toBeChecked();
   await expect(page.getByText("5 of 5 garments selected.")).toBeVisible();
+});
+test("project purpose survives step navigation and remains optional", async ({ page }) => {
+  await start(page);
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByLabel("What is this project for?")).toHaveValue("Team uniforms");
+  await page.getByLabel("What is this project for?").selectOption("");
+  await expect(page.getByRole("button", { name: "Continue", exact: true })).toBeEnabled();
+  await page.screenshot({
+    path: test.info().outputPath("garment-configuration.png"),
+    fullPage: true,
+  });
 });
 test("back/continue retains fields, review is accurate, no premature failure, optional consultation and multi-item submit", async ({
   page,
@@ -111,6 +127,7 @@ test("back/continue retains fields, review is accurate, no premature failure, op
   expect(payloads[0].items[0].referenceFiles).toHaveLength(1);
   expect(payloads[0].items[1].referenceFiles).toHaveLength(0);
   expect(payloads[0].consultationRequested).toBe(false);
+  expect(payloads[0].projectType).toBe("Team uniforms");
 });
 test("returning-customer scheduling validation and actual failure clears on correction and retry", async ({
   page,
